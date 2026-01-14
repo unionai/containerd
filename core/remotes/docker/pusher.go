@@ -672,6 +672,7 @@ func (pw *pushWriter) Commit(ctx context.Context, size int64, expected digest.Di
 
 	status.Committed = true
 	status.UpdatedAt = time.Now()
+	status.SubjectDigest = resp.Header.Get("OCI-Subject")
 	pw.tracker.SetStatus(pw.ref, status)
 
 	return nil

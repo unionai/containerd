@@ -47,6 +47,9 @@ type PushStatus struct {
 
 	// Exists indicates whether content already exists in the repository and wasn't uploaded.
 	Exists bool
+
+	// OCI-Subject digest that was returned
+	SubjectDigest string
 }
 
 // StatusTracker to track status of operations
